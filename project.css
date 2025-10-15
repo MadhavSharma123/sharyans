@@ -1103,3 +1103,82 @@ body {
         font-size: 16vw;
     }
 }
+/* ... (Your existing CSS for Page 1 and before) ... */
+
+/* ==================
+   PAGE 2 (VIDEO)
+   ================== */
+#page2 {
+    /* Height reduced and padding-top removed for a tighter fit */
+    height: 100vh; /* Reduced from 120vh */
+    width: 100%;
+    padding-top: 10vh; /* Reduced from 17vh for less top gap */
+    position: relative;
+    display: flex;
+    justify-content: center;
+    /* Added to align content towards the top, not just center vertically */
+    align-items: flex-start; 
+}
+
+#video-container {
+    height: 60vh;
+    width: 80vw;
+    position: relative;
+    margin: 0 auto; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 1vw;
+    overflow: hidden;
+}
+
+#video-container img,
+#video-container video {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+/* ... (Video cursor CSS remains the same) ... */
+
+/* ===================================================
+   RESPONSIVENESS (MEDIA QUERIES) - IMPROVED GAP REMOVAL
+   =================================================== */
+
+/* ... (Your existing 1024px code remains the same) ... */
+
+/* ---------------------------------------
+   MOBILE BREAKPOINT (Max-width: 768px)
+   --------------------------------------- */
+@media (max-width: 768px) {
+    /* ... (Existing mobile code for other sections) ... */
+    
+    /* Video Container - Tighter Gap on Mobile */
+    #page2 {
+        /* Reduced top/bottom padding to remove gap */
+        padding-top: 5vw; 
+        padding-bottom: 5vw;
+        height: auto; /* Let content determine height */
+    }
+    #video-container {
+        width: 90vw;
+        height: 55vw; /* Slightly taller aspect ratio for mobile video */
+        margin-top: 5vw; /* Minimal gap from the top of page2 */
+        border-radius: 3vw;
+    }
+    #video-cursor {
+        height: 25vw; 
+        width: 25vw;
+    }
+    /* ... (Remaining mobile code) ... */
+}
+
+/* ---------------------------------------
+   SMALL MOBILE BREAKPOINT (Max-width: 480px)
+   --------------------------------------- */
+@media (max-width: 480px) {
+    /* ... (Existing small mobile code) ... */
+    
+    #video-container {
+        height: 60vw; /* Adjusted for very small screens */
+    }
+}
