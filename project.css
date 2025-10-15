@@ -678,8 +678,12 @@ body {
 @media (max-width: 1024px) {
     /* General Padding */
     #page1, #page2, #page3, #page4, #page5 {
-        padding-left: 5vw;
-        padding-right: 5vw;
+        /* Removed custom padding here, relying on children to control flow */
+        padding: 0 5vw; 
+    }
+    #page3 {
+        padding-top: 15vh;
+        padding-bottom: 15vh;
     }
 
     /* Navigation */
@@ -694,27 +698,46 @@ body {
     }
 
     /* Page 1 Hero */
+    #page1 {
+        height: auto; /* Allow content to dictate height */
+        min-height: 100vh;
+    }
     .hero {
         width: 100%;
         margin-left: 0;
     }
     .hero h1 {
-        font-size: 9vw !important;
+        font-size: 9.5vw; /* Slightly larger for impact */
         line-height: 1.1;
     }
+    .hero:nth-child(2) {
+        margin-top: 12vh;
+    }
     #hero3 h2, #hero3 h3 {
-        font-size: 7.5vw !important;
+        font-size: 8vw; /* Slightly larger for impact */
+        line-height: 1.1;
+    }
+    #hero3 h2 {
+        border-bottom: 0.4vw solid #fff; /* Thicker border */
     }
 
     /* Page 2 Video */
+    #page2 {
+        height: auto;
+        padding-top: 10vh;
+        padding-bottom: 10vh;
+    }
     #video-container {
         width: 90vw;
-        height: 60vh;
+        height: 55vh; /* Adjusted height */
         margin: 0 auto;
     }
     #video-cursor {
-        height: 12vw;
-        width: 12vw;
+        height: 15vw; /* Larger cursor */
+        width: 15vw;
+    }
+    #video-cursor i {
+        font-size: 5vw;
     }
 
     /* Page 3 Projects */
@@ -731,22 +754,33 @@ body {
         width: 25vw;
         height: 25vw;
     }
+    .circule, .project-item:hover .circule {
+        height: 25vw;
+        width: 25vw;
+    }
+    .circule i {
+        font-size: 6vw;
+    }
+    .circule-in p {
+        font-size: 2vw;
+    }
 
     /* Page 4 About */
     #page4 {
         margin-top: 15vw;
         height: auto;
+        padding-bottom: 10vw;
     }
     #page4-content {
-        width: 90%;
+        width: 100%; /* Use full width */
         margin: 0 auto;
         padding: 0;
     }
     #page4-content h1 {
-        font-size: 9vw;
+        font-size: 10vw;
     }
     #page4-content > p {
-        width: 90%;
+        width: 100%; /* Use full width */
         font-size: 2.5vw;
     }
     #page4-flex {
@@ -758,7 +792,7 @@ body {
         margin: 0;
     }
     #page4-flex p {
-        font-size: 2vw;
+        font-size: 2.5vw;
     }
     #page4-blue {
         width: 100%;
@@ -768,42 +802,61 @@ body {
         gap: 5vw;
     }
     .blue-elem {
-        border-bottom: none;
-        padding: 0;
+        border-bottom: 1px solid white; /* Keep separator */
+        padding: 2vw 0;
+        gap: 2vw;
     }
-    .blue-elem h4, .blue-elem p {
-        font-size: 2vw;
+    .blue-elem:last-child {
+        border-bottom: none;
+    }
+    .blue-elem h4 {
+        font-size: 2.5vw;
+    }
+    .blue-elem p {
+        font-size: 1.8vw;
     }
 
     /* Page 5 Marquee */
+    #page5 {
+        margin-top: 20vw;
+        height: auto;
+        padding: 10vw 0;
+    }
     .elem h1, .elem2 h1 {
-        font-size: 10vw;
+        font-size: 12vw;
     }
 
     /* Footer */
     #footer {
         padding-left: 5vw;
-        padding-top: 10vw;
+        padding-top: 15vw;
         min-height: auto;
     }
     #number {
         left: 5vw;
         top: 5vw;
+        font-size: 4vw;
     }
     #footer span {
         left: 5vw;
+        top: 20%;
+        font-size: 3vw;
     }
     #footer h1 {
-        font-size: 9vw;
+        font-size: 10vw;
     }
     #footer-div {
         padding-right: 0;
+        margin-top: 10vw;
     }
     #footer-div h6 {
-        font-size: 1.8vw;
+        font-size: 2vw;
     }
     #footer-div h5 {
-        font-size: 2.5vw;
+        font-size: 3vw;
+    }
+    #footer > h5 {
+        font-size: 2vw;
     }
 }
 
@@ -813,8 +866,18 @@ body {
 @media (max-width: 768px) {
     /* General */
     #page1 {
-        height: auto;
         padding-bottom: 10vw;
+    }
+    
+    /* Loader */
+    #line1-part1 h5, #line1-part1 h6 {
+        font-size: 4vw;
+    }
+    .line h1 {
+        font-size: 9vw;
+    }
+    .line h2 {
+        font-size: 7vw;
     }
 
     /* Navigation */
@@ -829,18 +892,25 @@ body {
     .hero {
         flex-direction: column;
         align-items: flex-start;
+        margin-left: 0;
     }
     .hero h1, #hero3 h2, #hero3 h3, #hero4 h1 {
-        font-size: 12vw !important;
+        font-size: 14vw !important; /* Increased for mobile impact */
         line-height: 1.1;
         width: 100%;
+        text-align: left;
+    }
+    .hero:nth-child(2) {
+        margin-top: 8vh;
     }
     #hero3 h2 {
         border-bottom: 0.5vw solid #fff;
+        line-height: 1.1;
     }
     #hero3 h3 {
         padding: 0;
-        margin-left: 2vw;
+        margin-left: 0;
+        font-size: 12vw;
     }
     #hero3 h2:hover {
         border-bottom: 0.5vw solid #ffffff00;
@@ -852,22 +922,27 @@ body {
         width: 15vw;
         top: 5%;
         right: 5%;
+        left: auto;
         opacity: 1; /* Make sure it's visible if the animation hasn't run */
         transform: none;
     }
 
     /* Video Container */
+    #page2 {
+        padding-top: 10vw;
+        padding-bottom: 10vw;
+    }
     #video-container {
         width: 90vw;
-        height: 50vw;
-        margin-top: 10vw;
+        height: 50vw; /* Better aspect ratio for mobile video */
+        border-radius: 3vw;
     }
     #video-cursor {
-        height: 20vw;
-        width: 20vw;
+        height: 25vw; /* Larger tap target */
+        width: 25vw;
     }
     #video-cursor i {
-        font-size: 10vw;
+        font-size: 8vw;
     }
 
     /* Page 3 Projects */
@@ -888,16 +963,27 @@ body {
         font-size: 3vw;
     }
     .circule {
-        display: none; /* Hide hover circle */
+        display: none; /* Hide hover circle as mobile doesn't have reliable hover */
     }
     .view-all-circle {
         width: 45vw;
         height: 45vw;
+        margin-top: 8vw;
+    }
+    .view-all-circle i {
+        font-size: 10vw;
+    }
+    .view-all-circle span {
+        font-size: 4vw;
+        margin-top: 2vw;
     }
 
     /* Page 4 About */
+    #page4 {
+        margin-top: 10vw;
+    }
     #page4-content h1 {
-        font-size: 12vw;
+        font-size: 14vw;
     }
     #page4-content > p {
         font-size: 4vw;
@@ -908,24 +994,44 @@ body {
     }
     #page4-blue {
         grid-template-columns: 1fr; /* Single column stack */
-        margin-top: 8vw;
+        margin: 8vw auto 0;
+        padding: 5vw;
+    }
+    .blue-elem {
+        padding: 3vw 0;
     }
     .blue-elem h4, .blue-elem p {
-        font-size: 3.5vw;
+        font-size: 4vw;
     }
 
     /* Page 5 Marquee */
+    #page5 {
+        margin-top: 15vw;
+    }
     .elem h1, .elem2 h1 {
-        font-size: 14vw;
+        font-size: 16vw;
+        margin-right: 40px; /* Increased margin for better separation */
+    }
+    @keyframes anime {
+        from {
+            transform: translateX(0);
+        }
+        to {
+            /* Adjusted to account for increased margin */
+            transform: translateX(calc(-100% - 40px)); 
+        }
     }
 
     /* Footer */
     #footer {
         padding-left: 5vw;
-        padding-top: 12vw;
+        padding-top: 20vw;
     }
     #footer h1 {
-        font-size: 12vw;
+        font-size: 14vw;
+    }
+    #footer h1 i {
+        font-size: 8vw;
     }
     #number {
         font-size: 5vw;
@@ -935,17 +1041,25 @@ body {
     #footer span {
         font-size: 4vw;
         left: 5vw;
-        top: 10vw;
+        top: 15vw;
     }
     #footer-div {
         flex-direction: column; /* Stack footer links */
         gap: 6vw;
+        margin-top: 10vw;
+    }
+    #footer-div .box {
+        width: 100%;
     }
     #footer-div h6 {
         font-size: 3vw;
     }
     #footer-div h5 {
-        font-size: 4vw;
+        font-size: 4.5vw;
+    }
+    #footer > h5 {
+        font-size: 3vw;
+        margin-top: 8vw;
     }
 }
 
@@ -953,12 +1067,26 @@ body {
    SMALL MOBILE BREAKPOINT (Max-width: 480px)
    --------------------------------------- */
 @media (max-width: 480px) {
+    /* Hero Text */
     .hero h1, #hero3 h2, #hero3 h3, #hero4 h1 {
-        font-size: 16vw !important;
+        font-size: 18vw !important; /* Max impact on small screens */
     }
+
+    /* Headings */
     #page3 h1, #footer h1, #page4-content h1 {
         font-size: 16vw;
     }
+
+    /* Video Cursor */
+    #video-cursor {
+        height: 30vw;
+        width: 30vw;
+    }
+    #video-cursor i {
+        font-size: 10vw;
+    }
+
+    /* Projects */
     .view-all-circle {
         width: 60vw;
         height: 60vw;
@@ -968,5 +1096,10 @@ body {
     }
     .project-text h4 {
         font-size: 4vw;
+    }
+    
+    /* Footer */
+    #footer h1 {
+        font-size: 16vw;
     }
 }
